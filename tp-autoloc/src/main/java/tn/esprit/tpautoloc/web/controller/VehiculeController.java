@@ -210,4 +210,17 @@ public class VehiculeController {
             @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate date) {
         return ResponseEntity.ok(vehiculeService.trouverVehiculesAReleaser(date));
     }
+
+    // -------------------------------------------------------------------------
+    // Atelier 10 — Endpoint temporaire pour tester PerformanceAspect
+    // -------------------------------------------------------------------------
+
+    @Operation(summary = "Test de performance AOP (temporaire)")
+    @ApiResponse(responseCode = "200", description = "Test exécuté")
+    @GetMapping("/test-performance")
+    public ResponseEntity<String> testerPerformanceAOP() {
+        long iterations = vehiculeService.testerPerformanceAOP();
+        return ResponseEntity.ok("Test terminé. Nombre d'itérations : " + iterations);
+    }
 }
+

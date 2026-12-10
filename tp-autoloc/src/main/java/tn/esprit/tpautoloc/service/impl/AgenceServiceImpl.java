@@ -83,4 +83,16 @@ public class AgenceServiceImpl implements IAgenceService {
                 .map(agenceMapper::toDto)
                 .toList();
     }
+
+    // -------------------------------------------------------------------------
+    // Atelier 10 — Méthode temporaire pour tester ExceptionHandlingAspect
+    // -------------------------------------------------------------------------
+
+    @Override
+    public void testerExceptionAOP() {
+        throw new IllegalStateException(
+                "Exception volontaire pour tester ExceptionHandlingAspect"
+        );
+    }
 }
+

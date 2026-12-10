@@ -95,4 +95,17 @@ public class AgenceController {
     public ResponseEntity<List<AgenceDto>> findByNomContaining(@RequestParam String nom) {
         return ResponseEntity.ok(agenceService.findByNomContaining(nom));
     }
+
+    // -------------------------------------------------------------------------
+    // Atelier 10 — Endpoint temporaire pour tester ExceptionHandlingAspect
+    // -------------------------------------------------------------------------
+
+    @Operation(summary = "Test d'exception AOP (temporaire)")
+    @ApiResponse(responseCode = "500", description = "Exception volontaire")
+    @GetMapping("/test-exception")
+    public ResponseEntity<Void> testerExceptionAOP() {
+        agenceService.testerExceptionAOP();
+        return ResponseEntity.noContent().build();
+    }
 }
+

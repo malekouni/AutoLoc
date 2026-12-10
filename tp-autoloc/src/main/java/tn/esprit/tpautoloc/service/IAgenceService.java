@@ -18,4 +18,7 @@ public interface IAgenceService {
     // Atelier 8 — Query Methods
     List<AgenceDto> findByVille(String ville);
     List<AgenceDto> findByNomContaining(String nom);
+
+    // Atelier 10 — Test d'exception AOP (méthode temporaire)
+    void testerExceptionAOP();
 }

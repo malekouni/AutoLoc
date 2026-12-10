@@ -33,4 +33,7 @@ public interface IVehiculeService {
     List<VehiculeDto> rechercherVehiculesDisponibles(String ville, CategorieVehicule categorie,
                                                      LocalDate dateDebut, LocalDate dateFin);
     List<VehiculeDto> trouverVehiculesAReleaser(LocalDate aujourdhui);
+
+    // Atelier 10 — Test de performance AOP (méthode temporaire)
+    long testerPerformanceAOP();
 }

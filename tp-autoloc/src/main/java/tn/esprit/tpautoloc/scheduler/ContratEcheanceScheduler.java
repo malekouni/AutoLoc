@@ -22,8 +22,8 @@ public class ContratEcheanceScheduler {
 
     private final IContratRepository contratRepository;
 
-    @Scheduled(cron = "*/30 * * * * *") // Toutes les 30 secondes (TEST)
-    // @Scheduled(cron = "0 0 7 * * *") // Production : tous les jours à 07h00
+
+     @Scheduled(cron = "0 0 7 * * *") // Production : tous les jours à 07h00
     public void alerterContratsAEcheance() {
         int seuilHeures = AgenceGlobalConfig.getInstance().getSeuilAlerteEcheanceHeures();
         LocalDate aujourdhui = LocalDate.now();

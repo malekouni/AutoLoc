@@ -27,8 +27,8 @@ public class VehiculeReleaseScheduler {
     private final IVehiculeRepository vehiculeRepository;
     private final IReservationRepository reservationRepository;
 
-    @Scheduled(cron = "*/30 * * * * *") // Toutes les 30 secondes (TEST)
-    // @Scheduled(cron = "0 0 1 * * *") // Production : tous les jours à 01h00
+
+    @Scheduled(cron = "0 0 1 * * *") // Production : tous les jours à 01h00
     @Transactional
     public void libererVehicules() {
         LocalDate aujourdhui = LocalDate.now();

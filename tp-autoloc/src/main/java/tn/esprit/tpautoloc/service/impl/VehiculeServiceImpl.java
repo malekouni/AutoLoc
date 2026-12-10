@@ -186,4 +186,20 @@ public class VehiculeServiceImpl implements IVehiculeService {
         return vehiculeRepository.trouverVehiculesAReleaser(aujourdhui).stream()
                 .map(vehiculeMapper::toDto).toList();
     }
+
+    // -------------------------------------------------------------------------
+    // Atelier 10 — Méthode temporaire pour tester PerformanceAspect
+    // -------------------------------------------------------------------------
+
+    @Override
+    public long testerPerformanceAOP() {
+        long debut = System.nanoTime();
+        long compteur = 0;
+        // Boucle temporaire : charge CPU pendant environ 1,5 seconde
+        while (System.nanoTime() - debut < 1_500_000_000L) {
+            compteur++;
+        }
+        return compteur;
+    }
 }
+

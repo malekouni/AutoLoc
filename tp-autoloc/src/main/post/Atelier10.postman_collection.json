@@ -1,0 +1,57 @@
+{
+	"info": {
+		"name": "Atelier 10 - Spring AOP",
+		"description": "Tests des aspects AOP : Journalisation, Performance et Gestion des exceptions",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Test Journalisation",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8080/api/vehicules/1",
+					"protocol": "http",
+					"host": ["localhost"],
+					"port": "8080",
+					"path": ["api", "vehicules", "1"]
+				},
+				"description": "Test de LoggingAspect : Affiche le nom de la méthode (findById) et ses paramètres dans les logs."
+			},
+			"response": []
+		},
+		{
+			"name": "Test Performance",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8080/api/vehicules/test-performance",
+					"protocol": "http",
+					"host": ["localhost"],
+					"port": "8080",
+					"path": ["api", "vehicules", "test-performance"]
+				},
+				"description": "Test de PerformanceAspect : Exécute une boucle pendant 1,5 seconde. Vérifie que le temps dépasse 1000 ms et qu'une alerte est affichée."
+			},
+			"response": []
+		},
+		{
+			"name": "Test Exception",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8080/api/agences/test-exception",
+					"protocol": "http",
+					"host": ["localhost"],
+					"port": "8080",
+					"path": ["api", "agences", "test-exception"]
+				},
+				"description": "Test de ExceptionHandlingAspect : Déclenche une IllegalStateException volontaire. Vérifie que l'exception est interceptée et loguée."
+			},
+			"response": []
+		}
+	]
+}
