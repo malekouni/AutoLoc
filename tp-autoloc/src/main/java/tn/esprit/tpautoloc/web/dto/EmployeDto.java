@@ -1,5 +1,7 @@
 package tn.esprit.tpautoloc.web.dto;
 
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Getter;
@@ -15,9 +17,16 @@ import tn.esprit.tpautoloc.domain.enums.RoleEmploye;
 public class EmployeDto {
 
     private Long idEmploye;
+
+    @NotBlank(message = "Le nom est obligatoire")
     private String nom;
+
+    @NotBlank(message = "Le prénom est obligatoire")
     private String prenom;
+
+    @NotNull(message = "Le rôle est obligatoire")
     private RoleEmploye role;
-    /** Identifiant de l'agence de rattachement (lecture seule — affectation gérée séparément). */
+
+    @NotNull(message = "L'identifiant de l'agence est obligatoire")
     private Long idAgence;
 }

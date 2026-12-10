@@ -1,4 +1,4 @@
-package tn.esprit.tpautoloc.web.controller;
+package tn.esprit.tpautoloc.exception;
 
 import java.time.LocalDateTime;
 import java.util.LinkedHashMap;
@@ -9,7 +9,6 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
-import tn.esprit.tpautoloc.exception.ResourceNotFoundException;
 
 /**
  * Traduit les exceptions métier en réponses JSON : ResourceNotFoundException -> 404,
@@ -38,17 +37,11 @@ public class GlobalExceptionHandler {
      * Retourne la liste des champs invalides avec leur message.
      */
     @ExceptionHandler(MethodArgumentNotValidException.class)
-    public ResponseEntity<Map<String, Object>> handleValidation(MethodArgumentNotValidException exception) {
+    public ResponseEntity<List<String>> handleValidation(MethodArgumentNotValidException exception) {
         List<String> erreurs = exception.getBindingResult().getFieldErrors().stream()
                 .map(fe -> fe.getField() + " : " + fe.getDefaultMessage())
                 .toList();
-
-        Map<String, Object> corps = new LinkedHashMap<>();
-        corps.put("statut", HttpStatus.BAD_REQUEST.value());
-        corps.put("message", "Validation échouée");
-        corps.put("erreurs", erreurs);
-        corps.put("horodatage", LocalDateTime.now().toString());
-        return ResponseEntity.badRequest().body(corps);
+        return ResponseEntity.badRequest().body(erreurs);
     }
 
     private ResponseEntity<Map<String, Object>> reponse(HttpStatus statut, String message) {

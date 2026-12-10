@@ -6,6 +6,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import tn.esprit.tpautoloc.domain.Agence;
 import tn.esprit.tpautoloc.domain.Employe;
+import tn.esprit.tpautoloc.domain.enums.RoleEmploye;
 import tn.esprit.tpautoloc.exception.ResourceNotFoundException;
 import tn.esprit.tpautoloc.repository.IAgenceRepository;
 import tn.esprit.tpautoloc.repository.IEmployeRepository;
@@ -89,5 +90,33 @@ public class EmployeServiceImpl implements IEmployeService {
         }
         employe.setAgence(null);
         employeRepository.save(employe);
+    }
+
+    // -------------------------------------------------------------------------
+    // Atelier 8 — Query Methods
+    // -------------------------------------------------------------------------
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<EmployeDto> findByAgenceNom(String nomAgence) {
+        return employeRepository.findByAgenceNom(nomAgence).stream()
+                .map(employeMapper::toDto)
+                .toList();
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<EmployeDto> findByAgenceIdAndRole(Long agenceId, RoleEmploye role) {
+        return employeRepository.findByAgence_IdAgenceAndRole(agenceId, role).stream()
+                .map(employeMapper::toDto)
+                .toList();
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<EmployeDto> findByNomContaining(String nom) {
+        return employeRepository.findByNomContaining(nom).stream()
+                .map(employeMapper::toDto)
+                .toList();
     }
 }

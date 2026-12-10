@@ -1,6 +1,7 @@
 package tn.esprit.tpautoloc.service.impl;
 
 import java.util.List;
+import java.util.Optional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -61,5 +62,25 @@ public class AgenceServiceImpl implements IAgenceService {
             throw new ResourceNotFoundException("Agence", id);
         }
         agenceRepository.deleteById(id);
+    }
+
+    // -------------------------------------------------------------------------
+    // Atelier 8 — Query Methods
+    // -------------------------------------------------------------------------
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<AgenceDto> findByVille(String ville) {
+        return agenceRepository.findByVille(ville).stream()
+                .map(agenceMapper::toDto)
+                .toList();
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<AgenceDto> findByNomContaining(String nom) {
+        return agenceRepository.findByNomContaining(nom).stream()
+                .map(agenceMapper::toDto)
+                .toList();
     }
 }

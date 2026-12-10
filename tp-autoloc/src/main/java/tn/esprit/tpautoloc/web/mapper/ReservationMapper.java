@@ -14,6 +14,7 @@ public interface ReservationMapper {
              expression = "java(reservation.getClient().getPrenom() + \" \" + reservation.getClient().getNom())")
     @Mapping(target = "vehiculeId",            source = "vehicule.idVehicule")
     @Mapping(target = "vehiculeImmatriculation", source = "vehicule.immatriculation")
+    @Mapping(target = "contratId",             source = "contrat.idContrat")
     @Mapping(target = "tarifEstime",           ignore = true)
     ReservationResponseDTO toDto(Reservation reservation);
 }

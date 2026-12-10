@@ -1,12 +1,16 @@
 package tn.esprit.tpautoloc.service.impl;
 
+import java.math.BigDecimal;
 import java.util.List;
 import lombok.RequiredArgsConstructor;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import tn.esprit.tpautoloc.domain.Client;
+import tn.esprit.tpautoloc.domain.Contrat;
 import tn.esprit.tpautoloc.domain.Reservation;
 import tn.esprit.tpautoloc.domain.Vehicule;
 import tn.esprit.tpautoloc.domain.enums.StatutReservation;
@@ -15,9 +19,11 @@ import tn.esprit.tpautoloc.repository.IClientRepository;
 import tn.esprit.tpautoloc.repository.IReservationRepository;
 import tn.esprit.tpautoloc.repository.IVehiculeRepository;
 import tn.esprit.tpautoloc.service.IReservationService;
+import tn.esprit.tpautoloc.service.factory.TarificationStrategyFactory;
 import tn.esprit.tpautoloc.service.observer.ReservationSubject;
 import tn.esprit.tpautoloc.web.dto.ReservationRequestDTO;
 import tn.esprit.tpautoloc.web.dto.ReservationResponseDTO;
+import tn.esprit.tpautoloc.web.dto.query.TopClientDTO;
 import tn.esprit.tpautoloc.web.mapper.ReservationMapper;
 
 @Service
@@ -32,6 +38,7 @@ public class ReservationServiceImpl implements IReservationService {
     private final IVehiculeRepository vehiculeRepository;
     private final ReservationMapper reservationMapper;
     private final ReservationSubject reservationSubject;
+    private final TarificationStrategyFactory tarificationStrategyFactory;
 
     @Override
     public ReservationResponseDTO create(ReservationRequestDTO dto) {
@@ -47,9 +54,32 @@ public class ReservationServiceImpl implements IReservationService {
         reservation.setDateFin(dto.getDateFin());
         reservation.setStatut(StatutReservation.CONFIRMEE);
 
+        // Atelier 6 — Strategy : calcul du tarif estimé via la factory
+        BigDecimal tarifEstime = null;
+        if (vehicule.getTarifJournalier() != null) {
+            tarifEstime = tarificationStrategyFactory
+                    .resoudre(reservation)
+                    .calculerTarif(vehicule, reservation);
+        }
+
+        // Créer automatiquement un contrat pour cette réservation
+        Contrat contrat = new Contrat();
+        contrat.setDateSignature(dto.getDateDebut());
+        contrat.setMontantTotal(tarifEstime != null ? tarifEstime : BigDecimal.ZERO);
+        contrat.setValide(true);
+        contrat.setReservation(reservation);
+        
+        // Associer le contrat à la réservation (relation bidirectionnelle)
+        reservation.setContrat(contrat);
+
         Reservation saved = reservationRepository.save(reservation);
         reservationSubject.notifierConfirmation(saved);
-        return reservationMapper.toDto(saved);
+
+        ReservationResponseDTO responseDTO = reservationMapper.toDto(saved);
+        if (tarifEstime != null) {
+            responseDTO.setTarifEstime(tarifEstime);
+        }
+        return responseDTO;
     }
 
     @Override
@@ -104,5 +134,15 @@ public class ReservationServiceImpl implements IReservationService {
                 reservation.getClient().getEmail());
         reservationSubject.notifierAnnulation(reservation);
         return reservationMapper.toDto(reservation);
+    }
+
+    // -------------------------------------------------------------------------
+    // Atelier 8 — Partie II : JPQL
+    // -------------------------------------------------------------------------
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<TopClientDTO> topClients(Pageable pageable) {
+        return reservationRepository.topClients(pageable);
     }
 }

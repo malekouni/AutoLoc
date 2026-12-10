@@ -14,6 +14,8 @@ import tn.esprit.tpautoloc.repository.IVehiculeRepository;
 import tn.esprit.tpautoloc.service.impl.ReservationServiceImpl;
 import tn.esprit.tpautoloc.service.observer.EmailNotificationObserver;
 import tn.esprit.tpautoloc.service.observer.IReservationObserver;
+import tn.esprit.tpautoloc.service.factory.TarificationStrategyFactory;
+import tn.esprit.tpautoloc.service.strategy.ITarificationStrategy;
 import tn.esprit.tpautoloc.service.observer.ReservationSubject;
 import tn.esprit.tpautoloc.service.observer.SmsNotificationObserver;
 import tn.esprit.tpautoloc.web.dto.ReservationResponseDTO;
@@ -40,6 +42,8 @@ class ReservationServiceTest {
     @Mock private IClientRepository          clientRepository;
     @Mock private IVehiculeRepository        vehiculeRepository;
     @Mock private ReservationMapper          reservationMapper;
+    @Mock private TarificationStrategyFactory tarificationStrategyFactory;
+    @Mock private ITarificationStrategy      tarificationStrategy;
 
     private ReservationSubject       reservationSubject;
     private ReservationServiceImpl   reservationService;
@@ -56,7 +60,8 @@ class ReservationServiceTest {
                 clientRepository,
                 vehiculeRepository,
                 reservationMapper,
-                reservationSubject);
+                reservationSubject,
+                tarificationStrategyFactory);
 
         client = new Client();
         client.setNom("Trabelsi");

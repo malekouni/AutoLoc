@@ -3,7 +3,6 @@ package tn.esprit.tpautoloc.web.controller;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
-import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import java.util.List;
@@ -17,8 +16,10 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
+import tn.esprit.tpautoloc.exception.ResourceNotFoundException;
 import tn.esprit.tpautoloc.service.IAgenceService;
 import tn.esprit.tpautoloc.web.dto.AgenceDto;
 
@@ -38,10 +39,8 @@ public class AgenceController {
     }
 
     @Operation(summary = "Consulter une agence")
-    @ApiResponses({
-            @ApiResponse(responseCode = "200", description = "Agence trouvée"),
-            @ApiResponse(responseCode = "404", description = "Agence introuvable")
-    })
+    @ApiResponse(responseCode = "200", description = "Agence trouvée")
+    @ApiResponse(responseCode = "404", description = "Agence introuvable")
     @GetMapping("/{id}")
     public ResponseEntity<AgenceDto> findById(
             @Parameter(description = "Identifiant de l'agence") @PathVariable Long id) {
@@ -49,21 +48,17 @@ public class AgenceController {
     }
 
     @Operation(summary = "Créer une agence")
-    @ApiResponses({
-            @ApiResponse(responseCode = "201", description = "Agence créée"),
-            @ApiResponse(responseCode = "400", description = "Données invalides")
-    })
+    @ApiResponse(responseCode = "201", description = "Agence créée")
+    @ApiResponse(responseCode = "400", description = "Données invalides")
     @PostMapping
     public ResponseEntity<AgenceDto> create(@Valid @RequestBody AgenceDto dto) {
         return ResponseEntity.status(HttpStatus.CREATED).body(agenceService.create(dto));
     }
 
     @Operation(summary = "Modifier une agence")
-    @ApiResponses({
-            @ApiResponse(responseCode = "200", description = "Agence modifiée"),
-            @ApiResponse(responseCode = "404", description = "Agence introuvable"),
-            @ApiResponse(responseCode = "400", description = "Données invalides")
-    })
+    @ApiResponse(responseCode = "200", description = "Agence modifiée")
+    @ApiResponse(responseCode = "404", description = "Agence introuvable")
+    @ApiResponse(responseCode = "400", description = "Données invalides")
     @PutMapping("/{id}")
     public ResponseEntity<AgenceDto> update(
             @Parameter(description = "Identifiant de l'agence") @PathVariable Long id,
@@ -72,14 +67,32 @@ public class AgenceController {
     }
 
     @Operation(summary = "Supprimer une agence")
-    @ApiResponses({
-            @ApiResponse(responseCode = "204", description = "Agence supprimée"),
-            @ApiResponse(responseCode = "404", description = "Agence introuvable")
-    })
+    @ApiResponse(responseCode = "204", description = "Agence supprimée")
+    @ApiResponse(responseCode = "404", description = "Agence introuvable")
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void deleteById(
             @Parameter(description = "Identifiant de l'agence") @PathVariable Long id) {
         agenceService.deleteById(id);
+    }
+
+    // =========================================================================
+    // Atelier 8 — Query Methods
+    // GET /agences/recherche/ville?ville=Tunis
+    // GET /agences/recherche/nom?nom=Principale
+    // =========================================================================
+
+    @Operation(summary = "Rechercher des agences par ville")
+    @ApiResponse(responseCode = "200", description = "Liste des agences de cette ville")
+    @GetMapping("/recherche/ville")
+    public ResponseEntity<List<AgenceDto>> findByVille(@RequestParam String ville) {
+        return ResponseEntity.ok(agenceService.findByVille(ville));
+    }
+
+    @Operation(summary = "Rechercher des agences par nom (contient)")
+    @ApiResponse(responseCode = "200", description = "Liste des agences correspondantes")
+    @GetMapping("/recherche/nom")
+    public ResponseEntity<List<AgenceDto>> findByNomContaining(@RequestParam String nom) {
+        return ResponseEntity.ok(agenceService.findByNomContaining(nom));
     }
 }

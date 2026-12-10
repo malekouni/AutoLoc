@@ -8,6 +8,7 @@ import tn.esprit.tpautoloc.web.dto.ContratDto;
 @Mapper(componentModel = "spring", uses = PaiementMapper.class)
 public interface ContratMapper {
 
+    @Mapping(target = "reservationId", source = "reservation.idReservation")
     @Mapping(target = "paiements", source = "paiements")
     ContratDto toDto(Contrat contrat);
 

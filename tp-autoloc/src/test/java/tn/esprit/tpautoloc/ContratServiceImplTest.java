@@ -8,6 +8,7 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import tn.esprit.tpautoloc.domain.Contrat;
 import tn.esprit.tpautoloc.exception.ResourceNotFoundException;
 import tn.esprit.tpautoloc.repository.IContratRepository;
+import tn.esprit.tpautoloc.repository.IReservationRepository;
 import tn.esprit.tpautoloc.service.impl.ContratServiceImpl;
 import tn.esprit.tpautoloc.web.dto.ContratDto;
 import tn.esprit.tpautoloc.web.mapper.ContratMapper;
@@ -34,13 +35,16 @@ class ContratServiceImplTest {
     private IContratRepository contratRepository;
 
     @Mock
+    private IReservationRepository reservationRepository;
+
+    @Mock
     private ContratMapper contratMapper;
 
     private ContratServiceImpl contratService;
 
     @BeforeEach
     void creerLeService() {
-        contratService = new ContratServiceImpl(contratRepository, contratMapper);
+        contratService = new ContratServiceImpl(contratRepository, reservationRepository, contratMapper);
     }
 
     /** Crée un ContratDto de test. */

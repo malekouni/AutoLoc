@@ -1,6 +1,7 @@
 package tn.esprit.tpautoloc.service.impl;
 
 import java.util.List;
+import java.util.Optional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -63,5 +64,34 @@ public class ClientServiceImpl implements IClientService {
             throw new ResourceNotFoundException("Client", id);
         }
         clientRepository.deleteById(id);
+    }
+
+    // -------------------------------------------------------------------------
+    // Atelier 8 — Query Methods
+    // -------------------------------------------------------------------------
+
+    @Override
+    @Transactional(readOnly = true)
+    public Optional<ClientDto> findByEmail(String email) {
+        return clientRepository.findByEmail(email).map(clientMapper::toDto);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public Optional<ClientDto> findByNumPermis(String numPermis) {
+        return clientRepository.findByNumPermis(numPermis).map(clientMapper::toDto);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<ClientDto> findByNomContaining(String nom) {
+        return clientRepository.findByNomContaining(nom).stream()
+                .map(clientMapper::toDto).toList();
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public boolean existsByEmail(String email) {
+        return clientRepository.existsByEmail(email);
     }
 }

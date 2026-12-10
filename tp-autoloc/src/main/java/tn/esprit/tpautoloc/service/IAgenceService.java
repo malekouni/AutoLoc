@@ -14,4 +14,8 @@ public interface IAgenceService {
     AgenceDto update(Long id, AgenceDto dto);
 
     void deleteById(Long id);
+
+    // Atelier 8 — Query Methods
+    List<AgenceDto> findByVille(String ville);
+    List<AgenceDto> findByNomContaining(String nom);
 }

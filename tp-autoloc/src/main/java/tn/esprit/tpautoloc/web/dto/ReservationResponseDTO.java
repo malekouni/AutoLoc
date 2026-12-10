@@ -27,6 +27,7 @@ public class ReservationResponseDTO {
     private String clientNomComplet;
     private Long vehiculeId;
     private String vehiculeImmatriculation;
+    private Long contratId;
     /** Calculé et injecté par le service via la TarificationStrategyFactory. */
     private BigDecimal tarifEstime;
 }

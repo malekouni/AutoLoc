@@ -25,6 +25,10 @@ public class ContratDto {
     private BigDecimal montantTotal;
 
     private boolean valide;
+    
+    // ID de la réservation associée
+    private Long reservationId;
+    
     @Valid
     private List<PaiementDto> paiements;
 }

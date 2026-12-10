@@ -17,8 +17,10 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
+import tn.esprit.tpautoloc.domain.enums.RoleEmploye;
 import tn.esprit.tpautoloc.service.IEmployeService;
 import tn.esprit.tpautoloc.web.dto.EmployeDto;
 
@@ -107,5 +109,35 @@ public class EmployeController {
     public void desaffecterDeAgence(
             @Parameter(description = "Identifiant de l'employé") @PathVariable Long employeId) {
         employeService.desaffecterEmployeDeAgence(employeId);
+    }
+
+    // =========================================================================
+    // Atelier 8 — Query Methods
+    // GET /employes/recherche/agence?nom=NomAgence
+    // GET /employes/recherche/agence-role?agenceId=1&role=MANAGER
+    // GET /employes/recherche/nom?nom=Martin
+    // =========================================================================
+
+    @Operation(summary = "Employés d'une agence par nom")
+    @ApiResponse(responseCode = "200", description = "Liste des employés de l'agence")
+    @GetMapping("/recherche/agence")
+    public ResponseEntity<List<EmployeDto>> findByAgenceNom(@RequestParam String nom) {
+        return ResponseEntity.ok(employeService.findByAgenceNom(nom));
+    }
+
+    @Operation(summary = "Employés d'une agence par ID et rôle")
+    @ApiResponse(responseCode = "200", description = "Liste des employés filtrés")
+    @GetMapping("/recherche/agence-role")
+    public ResponseEntity<List<EmployeDto>> findByAgenceIdAndRole(
+            @RequestParam Long agenceId,
+            @RequestParam RoleEmploye role) {
+        return ResponseEntity.ok(employeService.findByAgenceIdAndRole(agenceId, role));
+    }
+
+    @Operation(summary = "Employés dont le nom contient une chaîne")
+    @ApiResponse(responseCode = "200", description = "Liste des employés correspondants")
+    @GetMapping("/recherche/nom")
+    public ResponseEntity<List<EmployeDto>> findByNomContaining(@RequestParam String nom) {
+        return ResponseEntity.ok(employeService.findByNomContaining(nom));
     }
 }
